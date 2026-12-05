@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.12" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>MINERU — ПАМЯТКА ПО HTML</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="C:\Users\FLTP\Desktop\pandoc\style.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">MINERU — ПАМЯТКА ПО HTML</h1>
+</header>
+<p>================================================================
+MINERU — ПАМЯТКА ПО HTML
+================================================================ Версия:
+2.0 (проверено по исходникам) Дата: 05.12.2026
+================================================================</p>
+<p>un_mineru_html.bat → mineru_html.ps1 жёстко зашит на model_version =
+“MinerU-HTML” — это облачный HTML-эндпоинт MinerU.</p>
+<p>Он принимает только HTML-файлы (.html, .htm). Если перетащить в него
+PDF/DOCX — MinerU вернёт ошибку или распарсит некорректно, потому что
+модель ждёт HTML-разметку.</p>
+<p>Соответствие такое:</p>
+<p>Тип файла Батник Скрипт PDF, DOCX, XLSX, PNG, JPG run_mineru.bat
+связан с mineru_api.ps1</p>
+<p>HTML, HTM run_mineru_html.bat связан с mineru_html.ps1</p>
+<h1 id="состояние-компонентов-проверено">1. СОСТОЯНИЕ КОМПОНЕНТОВ
+(проверено)</h1>
+<p>run_mineru_html.bat ✔ структура корректна mineru_html.ps1 ✔ 3192
+байта, HTML-ветка подтверждена (model_version = “MinerU-HTML”) chcp
+65001 ✔ UTF-8 в консоли ExecutionPolicy ✔ Bypass, настраивать не
+нужно</p>
+<p>Рабочая папка: C: Результат: C:<em><имя></em><штамп><br />
+ZIP-архив: C:&lt;имя&gt;_<штамп>.zip Лог: C:.log</p>
+<p>⚠ ВАЖНО: в mineru_html.ps1 захардкожен API-токен. Не передавайте файл
+третьим лицам. Токен действует 90 дней. Перевыпуск:
+https://mineru.net/apiManage/token</p>
+<h1 id="как-конвертировать-html-два-способа">2. КАК КОНВЕРТИРОВАТЬ HTML
+— ДВА СПОСОБА</h1>
+<p>СПОСОБ А (drag-and-drop): 1. Открыть C:. Перетащить .html файл на
+run_mineru_html.bat 3. Дождаться “DONE!” и нажать Enter 4. Результат —
+папка extracted_<имя>_<штамп> в C:</p>
+<p>СПОСОБ Б (командой в PowerShell): cd “C:” ._html.ps1 -FilePath
+“C:.html”</p>
+<p>Путь ОБЯЗАТЕЛЕН, в кавычках если есть пробелы. Опционально: -OutDir
+“C:”</p>
+<h1 id="что-на-выходе-содержимое-extracted_">3. ЧТО НА ВЫХОДЕ
+(содержимое extracted_…)</h1>
+<p>full.md — весь текст в Markdown content_list.json — контент по
+порядку чтения (главный файл) content_list_v2.json — новая версия,
+больше данных model.json — сырой выход модели layout.json — структура
+страниц (блоки, координаты) images/ — картинки из документа</p>
+<h1 id="что-брать-для-какой-задачи">4. ЧТО БРАТЬ ДЛЯ КАКОЙ ЗАДАЧИ</h1>
+<p>Прочитать глазами: full.md Загрузить в AnythingLLM/Chatbox: full.md
+(или конвертировать в TXT) Программная обработка: content_list.json
+Сгенерировать HTML через DeepSeek: content_list.json Отладка
+распознавания: model.json Анализ вёрстки: layout.json</p>
+<h1 id="конвертация-результата-в-word">5. КОНВЕРТАЦИЯ РЕЗУЛЬТАТА В
+WORD</h1>
+<p>cd “C:” python mineru_to_word.py “C:_…_content_list.json”
+“C:.docx”</p>
+<h1 id="как-работает-скрипт-по-шагам-для-понимания">6. КАК РАБОТАЕТ
+СКРИПТ (по шагам, для понимания)</h1>
+<p>Шаг 1. POST /api/v4/file-urls/batch model_version = “MinerU-HTML” →
+получаем batch_id и upload URL Шаг 2. PUT байтов файла на upload URL Шаг
+3. Опрос /extract-results/batch/{batch_id} каждые 5 сек, максимум 600
+сек (10 минут). Ждёт state = “done” Шаг 4. curl.exe -k -o <zip>
+<full_zip_url> Expand-Archive → extracted_<имя>_<штамп> Финал. Печатает
+ZIP и папку, ждёт Enter</p>
+<h1 id="типовые-ситуации">7. ТИПОВЫЕ СИТУАЦИИ</h1>
+<p>“DONE!” не появляется, висит “[N sec] pending” → MinerU обрабатывает.
+Ждать до 10 минут. Если “Timeout” — файл слишком большой/сложный,
+попробовать позже или разбить.</p>
+<p>“[…] failed” + сообщение об ошибке → Скрипт покажет err_msg. Частые
+причины: - токен просрочен/неверен → перевыпустить - превышен лимит
+(5000 файлов/день) - файл &gt; 200 МБ</p>
+<p>“Перетащите HTML-файл на этот BAT-файл” → Файл не передан.
+Перетаскивать .html ПРЯМО на батник, а не запускать батник двойным
+кликом.</p>
+<p>Кракозябры в консоли (РџРµСЂРµС‚Р°С‰РёС‚Рµ…) → Косметика (CP1251 как
+UTF-8). На работу НЕ влияет.</p>
+<p>Политика выполнения PowerShell → Настраивать НЕ НУЖНО: батник уже
+вызывает powershell -ExecutionPolicy Bypass -File …</p>
+<p>Ничего не произошло после drag-and-drop → Открыть батник в Блокноте,
+проверить строку: powershell -ExecutionPolicy Bypass -File
+“%~dp0mineru_html.ps1” -FilePath “%~1”</p>
+<h1 id="когда-использовать-html-ветку">8. КОГДА ИСПОЛЬЗОВАТЬ
+HTML-ВЕТКУ</h1>
+<ul>
+<li>Страница сайта сохранена как .html</li>
+<li>Письмо/документ в формате HTML</li>
+<li>Нужно вытащить текст/таблицы из веб-страницы</li>
+<li>Нужно потом сгенерировать чистый HTML через DeepSeek (достаточно
+content_list.json)</li>
+</ul>
+<p>НЕ ИСПОЛЬЗОВАТЬ: - Для PDF/DOCX → run_mineru.bat - Для простых TXT →
+разбор не нужен</p>
+<h1 id="быстрая-шпаргалка-одной-строкой">9. БЫСТРАЯ ШПАРГАЛКА (одной
+строкой)</h1>
+<p>cd “C:”; ._html.ps1 -FilePath “C:.html”</p>
+<h1 id="рекомендации-по-безопасности">10. РЕКОМЕНДАЦИИ ПО
+БЕЗОПАСНОСТИ</h1>
+<p>[ ] Перевыпустить API-токен на https://mineru.net/apiManage/token
+(текущий засветился в переписке) [ ] Заменить токен в mineru_html.ps1 и
+mineru_api.ps1 [ ] Не передавать .ps1-файлы третьим лицам [ ] Раз в 90
+дней проверять срок действия токена</p>
+<p>================================================================
+КОНЕЦ ПАМЯТКИ
+================================================================</p>
+</body>
+</html>

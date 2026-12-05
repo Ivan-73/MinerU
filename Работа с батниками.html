@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.12" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Работа с батниками</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="C:\Users\FLTP\Desktop\pandoc\style.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Работа с батниками</h1>
+</header>
+<p>Как использовать для конвертирования типов файлов:</p>
+<p>Для PDF/DOCX/XLSX/PNG перетащить в рабочий батник: run_mineru.bat —
+для drag-and-drop (PDF/DOCX). ЛИБО КОМАНДОЙ, но обязательно указываю
+путь…</p>
+<p>powershell cd “C:” ._api.ps1 -FilePath “C:.pdf” mineru_api.ps1 — для
+PDF/DOCX (уже работает).</p>
+<p>Для HTML перетащить в рабочий батник - run_mineru_html.bat ЛИБО
+КОМАНДОЙ, но обязательно указываю путь…</p>
+<p>powershell cd “C:” ._html.ps1 -FilePath “C:.html”</p>
+<p>для генерации HTML через deep seek достаточно content_list.json</p>
+<p>Типы файлов конвертируемые в MinerU:</p>
+<p>full.md - Готовый текст в Markdown</p>
+<p>content_list.json Список контента по порядку чтения</p>
+<p>content_list_v2.json Список контента (новая версия, больше
+данных)</p>
+<p>model.json 1.5 Сырой выход модели — что «увидела» нейросеть</p>
+<p>layout.json 7.6 Структура страниц — блоки, координаты, типы</p>
+<p>origin.pdf 27 Оригинальный PDF</p>
+<p>images/ — Картинки из документа</p>
+<p>Что выбрать для чего</p>
+<p>Для чтения глазами: → full.md — открывайте Блокнотом. Весь текст.</p>
+<p>Для загрузки в AnythingLLM/Chatbox: → full.md — конвертируйте в TXT
+или грузите как есть.</p>
+<p>Для программной обработки (извлечь таблицы, реквизиты): →
+content_list.json — самый удобный.</p>
+<p>Для отладки (почему что-то распознано не так): → model.json — сырые
+данные.</p>
+<p>Для анализа верстки (где на странице что): → layout.json — координаты
+блоков.</p>
+</body>
+</html>

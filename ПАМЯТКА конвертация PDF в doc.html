@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.12" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>ПАМЯТКА конвертация PDF в doc</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="C:\Users\FLTP\Desktop\pandoc\style.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">ПАМЯТКА конвертация PDF в doc</h1>
+</header>
+<ol type="1">
+<li><p>Сначала конвертирую файл PDF → JSON, вставляя файл в батник
+“C:_mineru.bat”</p></li>
+<li><p>Из папки (в которую конвертировался файл) Беру основной файл —
+58d8769e-…_content_list.json</p></li>
+<li><p>Конвертировать JSON → Word (беру путь файла из которого
+конвертирую и указываю наименование файла, которое хочу)</p></li>
+</ol>
+<p>powershell cd “C:” python mineru_to_word.py
+“C:_20261103_125827\58d8769e-6229-4706-831a-e7c1e154560b_content_list.json”
+“C:_разногласий.docx”</p>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.12" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>MINERU — ЗАМЕНА API-ТОКЕНА</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="C:\Users\FLTP\Desktop\pandoc\style.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">MINERU — ЗАМЕНА API-ТОКЕНА</h1>
+</header>
+<p>================================================================
+MINERU — ЗАМЕНА API-ТОКЕНА (шпаргалка)
+================================================================ Версия:
+1.0 Дата: 05.12.2026
+================================================================</p>
+<h1 id="когда-менять">1. КОГДА МЕНЯТЬ</h1>
+<ul>
+<li>Раз в 90 дней (срок жизни токена)</li>
+<li>Если токен засветился (переписка, скриншот, передача файла)</li>
+<li>Если MinerU отвечает “unauthorized” / “invalid token”</li>
+</ul>
+<h1 id="где-взять-новый">2. ГДЕ ВЗЯТЬ НОВЫЙ</h1>
+<p>https://mineru.net/apiManage/token → Revoke (удалить старый) → Create
+(создать новый) → Скопировать sk-… целиком, без пробелов</p>
+<h1 id="где-живёт-токен-проверено-05.12.2026">3. ГДЕ ЖИВЁТ ТОКЕН
+(проверено 05.12.2026)</h1>
+<p>C:_api.ps1 — строка 3 C:_html.ps1 — строка 3</p>
+<p>В .bat, .py, .txt, .cer — токена НЕТ. Строки “Bearer $Token” (29/59 и
+26/56) — использование, их трогать НЕ нужно.</p>
+<p>Перепроверить в любой момент: Select-String -Path “C:*.ps1” `
+-Pattern ‘sk-’ | Select-Object Path, LineNumber, Line</p>
+<h1 id="команда-замены-вставить-в-powershell-целиком">4. КОМАНДА ЗАМЕНЫ
+(вставить в PowerShell целиком)</h1>
+<p>$oldToken = “sk-tlyOvr7qtl1EkD54WXuOCK2XksNXygglc3FhjkIW24HjKN93”
+$newToken = “sk-ВСТАВЬТЕ_СЮДА_НОВЫЙ_ТОКЕН”</p>
+<p>$files = Get-ChildItem “C:*.ps1” $changed = 0</p>
+<p>foreach ($f in $files) { $content = Get-Content
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>.</mi><mi>F</mi><mi>u</mi><mi>l</mi><mi>l</mi><mi>N</mi><mi>a</mi><mi>m</mi><mi>e</mi><mo>−</mo><mi>R</mi><mi>a</mi><mi>w</mi><mo>−</mo><mi>E</mi><mi>n</mi><mi>c</mi><mi>o</mi><mi>d</mi><mi>i</mi><mi>n</mi><mi>g</mi><mi>U</mi><mi>T</mi><mi>F</mi><mn>8</mn><mi>i</mi><mi>f</mi><mo stretchy="false" form="prefix">(</mo></mrow><annotation encoding="application/x-tex">f.FullName -Raw -Encoding UTF8
+    if (</annotation></semantics></math>content -match
+[regex]::Escape($oldToken)) { $newContent =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>o</mi><mi>n</mi><mi>t</mi><mi>e</mi><mi>n</mi><mi>t</mi><mo>−</mo><mi>r</mi><mi>e</mi><mi>p</mi><mi>l</mi><mi>a</mi><mi>c</mi><mi>e</mi><mo stretchy="false" form="prefix">[</mo><mi>r</mi><mi>e</mi><mi>g</mi><mi>e</mi><mi>x</mi><mo stretchy="false" form="postfix">]</mo><mo>:</mo><mo>:</mo><mi>E</mi><mi>s</mi><mi>c</mi><mi>a</mi><mi>p</mi><mi>e</mi><mo stretchy="false" form="prefix">(</mo></mrow><annotation encoding="application/x-tex">content -replace [regex]::Escape(</annotation></semantics></math>oldToken),
+$newToken Set-Content -Path $f.FullName -Value $newContent -Encoding
+UTF8 -NoNewline Write-Host “ЗАМЕНЕНО:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo stretchy="false" form="prefix">(</mo><annotation encoding="application/x-tex">(</annotation></semantics></math>f.Name)”
+-ForegroundColor Green $changed++ } else { Write-Host “пропущено:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo stretchy="false" form="prefix">(</mo><annotation encoding="application/x-tex">(</annotation></semantics></math>f.Name)”
+-ForegroundColor DarkGray } } Write-Host “Готово. Заменено файлов:
+$changed” -ForegroundColor Cyan</p>
+<h1 id="проверка-после-замены">5. ПРОВЕРКА ПОСЛЕ ЗАМЕНЫ</h1>
+<p>Select-String -Path “C:*.ps1” ` -Pattern ‘sk-’ | Select-Object Path,
+LineNumber, Line</p>
+<p>→ Должно быть ровно 2 строки, обе с НОВЫМ токеном.</p>
+<p>Select-String -Path “C:*.ps1” ` -Pattern ‘sk-tlyOvr7’</p>
+<p>→ Пусто = старый токен нигде не остался.</p>
+<h1 id="тест-после-замены">6. ТЕСТ ПОСЛЕ ЗАМЕНЫ</h1>
+<p>cd “C:” ._html.ps1 -FilePath “C:.html”</p>
+<p>→ Дошло до “DONE!” — токен рабочий. → “Error: unauthorized” — токен
+неверен или не заменился.</p>
+<h1 id="порядок-действий-когда-придёт-время">7. ПОРЯДОК ДЕЙСТВИЙ (когда
+придёт время)</h1>
+<ol type="1">
+<li>Зайти на https://mineru.net/apiManage/token</li>
+<li>Revoke старый → Create новый</li>
+<li>Скопировать новый sk-…</li>
+<li>Вставить в команду из п.4 вместо sk-ВСТАВЬТЕ_СЮДА_НОВЫЙ_ТОКЕН</li>
+<li>Запустить в PowerShell</li>
+<li>Проверить по п.5</li>
+<li>Тест по п.6</li>
+<li>Готово — ещё 90 дней.</li>
+</ol>
+<p>================================================================
+КОНЕЦ
+================================================================</p>
+</body>
+</html>

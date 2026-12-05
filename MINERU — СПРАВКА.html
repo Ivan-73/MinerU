@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.12" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>MINERU — СПРАВКА</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="C:\Users\FLTP\Desktop\pandoc\style.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">MINERU — СПРАВКА</h1>
+</header>
+<pre><code>================================================================
+                MINERU — СПРАВКА
+    Применение для работы с китайскими документами</code></pre>
+<p>================================================================</p>
+<p>Версия: 1.0 Дата: 27.09.2026 Для: Иван (экспорт в Китай)
+================================================================</p>
+<h1 id="что-такое-mineru">1. ЧТО ТАКОЕ MINERU</h1>
+<p>MinerU — это приложение для автоматического разбора документов.
+Преобразует PDF, DOCX, XLSX, PPTX, HTML и изображения в
+структурированный текст (Markdown, JSON).</p>
+<p>Разработчик: Shanghai AI Laboratory (Китай). Лицензия: open-source.
+Сайт: https://mineru.net</p>
+<h1 id="зачем-это-вам">2. ЗАЧЕМ ЭТО ВАМ</h1>
+<p>Вы работаете с китайскими партнерами. Документы приходят в разных
+форматах:</p>
+<ul>
+<li>Контракты (PDF, DOCX)</li>
+<li>Счета и инвойсы (сканы, фото)</li>
+<li>Карточки компаний (DOCX)</li>
+<li>Техническая документация (PDF)</li>
+<li>Рукописные заметки (фото)</li>
+</ul>
+<p>Проблема: обычные программы не читают китайский OCR. Решение: MinerU
+распознает китайский — печатный и рукописный.</p>
+<h1 id="что-умеет-mineru">3. ЧТО УМЕЕТ MINERU</h1>
+<p>ФОРМАТЫ: - PDF (включая сканы) - DOCX, DOC - XLSX, XLS - PPTX, PPT -
+HTML - Изображения: JPG, PNG, BMP, TIFF - EPUB</p>
+<p>РАСПОЗНАВАНИЕ: - Текст (печатный) - Текст (рукописный) — китайский -
+Таблицы (сохраняет структуру) - Формулы (математические) - Многоязычные
+документы - Многоколоночная верстка - Перевернутые таблицы</p>
+<p>ЯЗЫКИ OCR (в клиенте): - Chinese (китайский) — основной -
+zh-Hans-handwriting (рукописный китайский) - English (английский) -
+French (французский) - German (немецкий) - Default (авто)</p>
+<p>ВЫХОДНЫЕ ФОРМАТЫ: - Markdown (.md) — читаемый текст - JSON (.json) —
+структура для программ - Изображения из документа</p>
+<h1 id="китайский-язык-главное-преимущество">4. КИТАЙСКИЙ ЯЗЫК — ГЛАВНОЕ
+ПРЕИМУЩЕСТВО</h1>
+<p>MinerU создан в Китае, поэтому китайский — его сильная сторона.</p>
+<p>ПЕЧАТНЫЙ КИТАЙСКИЙ: - Распознает иероглифы точно - Сохраняет
+структуру документа - Понимает вертикальный текст - Разбирает таблицы с
+иероглифами</p>
+<p>РУКОПИСНЫЙ КИТАЙСКИЙ: - Есть отдельная модель: zh-Hans-handwriting -
+Распознает рукописные иероглифы - Подходит для заметок, подписей,
+пометок</p>
+<p>ПЕЧАТИ И ПОДПИСИ: - Распознаются как изображения - Можно извлечь
+отдельно - Сохраняются в папке images/</p>
+<h1 id="как-использовать-три-способа">5. КАК ИСПОЛЬЗОВАТЬ — ТРИ
+СПОСОБА</h1>
+<p>СПОСОБ 1: КЛИЕНТ (локально на ПК) - Скачать:
+https://mineru.net/client - Работает без интернета - Бесплатно, без
+токенов - Результат: папка с .md, .json, images/</p>
+<p>СПОСОБ 2: ВЕБ-ВЕРСИЯ (облако MinerU) - Открыть: https://mineru.net -
+Загрузить файл - Результат скачать</p>
+<p>СПОСОБ 3: API (для автоматизации) - Токен:
+https://mineru.net/apiManage/token - Интеграция: Chatbox, свои скрипты -
+Автоматический разбор при загрузке</p>
+<h1 id="лимиты">6. ЛИМИТЫ</h1>
+<p>БЕСПЛАТНО: - 5000 файлов в день - До 200 страниц в одном файле - До
+200 МБ размер файла - До 10 МБ изображение - До 20 файлов за раз - Токен
+API действует 90 дней</p>
+<h1 id="что-получаете-на-выходе">7. ЧТО ПОЛУЧАЕТЕ НА ВЫХОДЕ</h1>
+<p>Для каждого документа создается папка:</p>
+<p><имя_документа>/ ├── full.md — весь текст в Markdown ├──
+block_list.json — структура блоков ├── layout.json — разметка страницы
+├── images/ — все картинки из документа └── …</p>
+<h1 id="применение-для-ваших-задач">8. ПРИМЕНЕНИЕ ДЛЯ ВАШИХ ЗАДАЧ</h1>
+<p>ЗАДАЧА: Извлечь реквизиты из карточки китайской компании → MinerU
+разбирает PDF/DOCX → JSON содержит таблицу с реквизитами → Скрипт
+извлекает ИНН, р/с, БИК</p>
+<p>ЗАДАЧА: Найти условия в контракте на китайском → MinerU разбирает
+контракт → full.md содержит весь текст → Поиск по ключевым словам</p>
+<p>ЗАДАЧА: Обработать рукописные заметки → MinerU с zh-Hans-handwriting
+→ Распознает иероглифы → Сохраняет в текст</p>
+<p>ЗАДАЧА: Сравнить 2 версии контракта → MinerU разбирает обе версии →
+Сравнение текстов → Найти различия</p>
+<p>ЗАДАЧА: Загрузить документы в базу знаний → MinerU разбирает →
+Результат (TXT/MD) в Chatbox → Модель отвечает по документам</p>
+<h1 id="автоматизация-через-json">9. АВТОМАТИЗАЦИЯ ЧЕРЕЗ JSON</h1>
+<p>JSON позволяет извлекать данные программно.</p>
+<p>ПРИМЕР: Найти расчетный счет в PDF</p>
+<p><span class="math inline">$json = Get-Content "block_list.json" -Raw
+| ConvertFrom-Json
+  foreach ($</span>page in <span class="math inline">$json.pdfData) {
+      foreach ($</span>block in <span class="math inline">$page) {
+          if ($</span>block.type -eq “table”) { $text =
+$block.table_body
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>s</mi><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mi>r</mi><mi>e</mi><mi>g</mi><mi>e</mi><mi>x</mi><mo stretchy="false" form="postfix">]</mo><mo>:</mo><mo>:</mo><mi>M</mi><mi>a</mi><mi>t</mi><mi>c</mi><mi>h</mi><mo stretchy="false" form="prefix">(</mo></mrow><annotation encoding="application/x-tex">rs = [regex]::Match(</annotation></semantics></math>text,
+“407|408)).Value Write-Output”Р/с: $rs” } } }</p>
+<p>РЕЗУЛЬТАТ: Р/с: 40702810410001584441</p>
+<h1 id="ограничения">10. ОГРАНИЧЕНИЯ</h1>
+<p>РУССКИЙ ЯЗЫК: - Распознает средне - Теряет часть букв - Числа
+извлекает хорошо - Для русских документов лучше ABBYY</p>
+<p>КИТАЙСКИЙ ЯЗЫК: - Отлично (печатный) - Хорошо (рукописный) - Основное
+преимущество MinerU</p>
+<p>ИНТЕРФЕЙС: - Английский / китайский - Русского нет</p>
+<p>КЛИЕНТ: - Требует установки - Занимает место на диске - Работает
+локально (приватно)</p>
+<h1 id="сравнение-с-другими-инструментами">11. СРАВНЕНИЕ С ДРУГИМИ
+ИНСТРУМЕНТАМИ</h1>
+<table>
+<thead>
+<tr>
+<th>ИНСТРУМЕНТ</th>
+<th>КИТАЙСКИЙ</th>
+<th>РУССКИЙ</th>
+<th>ЦЕНА</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MinerU</td>
+<td>Отлично</td>
+<td>Средне</td>
+<td>Бесплатно</td>
+</tr>
+<tr>
+<td>ABBYY</td>
+<td>Средне</td>
+<td>Отлично</td>
+<td>Платно</td>
+</tr>
+<tr>
+<td>Adobe Acrobat</td>
+<td>Средне</td>
+<td>Хорошо</td>
+<td>Платно</td>
+</tr>
+<tr>
+<td>Tesseract</td>
+<td>Средне</td>
+<td>Средне</td>
+<td>Бесплатно</td>
+</tr>
+<tr>
+<td>Jina Reader</td>
+<td>Хорошо</td>
+<td>Хорошо</td>
+<td>Есть лимит</td>
+</tr>
+</tbody>
+</table>
+<h1 id="рекомендации-для-вас">12. РЕКОМЕНДАЦИИ ДЛЯ ВАС</h1>
+<p>ИСПОЛЬЗУЙТЕ MINERU ДЛЯ: - Китайских контрактов - Карточек китайских
+компаний - Рукописных заметок на китайском - Счетов и инвойсов на
+китайском - Технической документации на китайском</p>
+<p>НЕ ИСПОЛЬЗУЙТЕ MINERU ДЛЯ: - Русских юридических документов (лучше
+ABBYY) - Простых TXT (не нужен разбор)</p>
+<p>КОМБИНИРУЙТЕ: - Китайский → MinerU - Русский → ABBYY или вручную -
+Английский → MinerU или Jina Reader</p>
+<h1 id="контакты-и-ссылки">13. КОНТАКТЫ И ССЫЛКИ</h1>
+<p>Сайт: https://mineru.net Клиент: https://mineru.net/client API-токен:
+https://mineru.net/apiManage/token Документация:
+https://mineru.net/apiManage/docs GitHub:
+https://github.com/opendatalab/MinerU</p>
+<p>================================================================
+КОНЕЦ СПРАВКИ
+================================================================</p>
+</body>
+</html>

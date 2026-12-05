@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.12" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>ЗАМЕНА API-ТОКЕНА MINERU ВО ВСЕХ СКРИПТАХ</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="C:\Users\FLTP\Desktop\pandoc\style.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">ЗАМЕНА API-ТОКЕНА MINERU ВО ВСЕХ СКРИПТАХ</h1>
+</header>
+<p>Шаг 1. Проверка рабочей папки — где именно лежат токены Выполните в
+PowerShell:</p>
+<p>powershell Get-ChildItem “C:” -File | Select-Object Name, Length,
+LastWriteTime Затем найдём все места, где встречается текущий токен (или
+слово Token):</p>
+<p>powershell Select-String -Path “C:*.ps1”, “C:*.bat” ` -Pattern
+‘sk-|Token’ | Select-Object Path, LineNumber, Line</p>
+<h1
+id="замена-api-токена-mineru-во-всех-скриптах-последняя-замена-05.12.2026-первый-токен-действительный">====
+ЗАМЕНА API-ТОКЕНА MINERU ВО ВСЕХ СКРИПТАХ ==== последняя замена
+05.12.2026 первый токен действительный</h1>
+<p>$oldToken = “sk-Mko1XSGnxkpK2bXf8Ymlf376RpDGxVinOlZqCogICvkzKOH2”
+$newToken = “sk-ВСТАВЬТЕ_СЮДА_НОВЫЙ_ТОКЕН”</p>
+<p>$files = Get-ChildItem “C:*.ps1” $changed = 0</p>
+<p>foreach ($f in $files) { $content = Get-Content
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>.</mi><mi>F</mi><mi>u</mi><mi>l</mi><mi>l</mi><mi>N</mi><mi>a</mi><mi>m</mi><mi>e</mi><mo>−</mo><mi>R</mi><mi>a</mi><mi>w</mi><mo>−</mo><mi>E</mi><mi>n</mi><mi>c</mi><mi>o</mi><mi>d</mi><mi>i</mi><mi>n</mi><mi>g</mi><mi>U</mi><mi>T</mi><mi>F</mi><mn>8</mn><mi>i</mi><mi>f</mi><mo stretchy="false" form="prefix">(</mo></mrow><annotation encoding="application/x-tex">f.FullName -Raw -Encoding UTF8
+    if (</annotation></semantics></math>content -match
+[regex]::Escape($oldToken)) { $newContent =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>o</mi><mi>n</mi><mi>t</mi><mi>e</mi><mi>n</mi><mi>t</mi><mo>−</mo><mi>r</mi><mi>e</mi><mi>p</mi><mi>l</mi><mi>a</mi><mi>c</mi><mi>e</mi><mo stretchy="false" form="prefix">[</mo><mi>r</mi><mi>e</mi><mi>g</mi><mi>e</mi><mi>x</mi><mo stretchy="false" form="postfix">]</mo><mo>:</mo><mo>:</mo><mi>E</mi><mi>s</mi><mi>c</mi><mi>a</mi><mi>p</mi><mi>e</mi><mo stretchy="false" form="prefix">(</mo></mrow><annotation encoding="application/x-tex">content -replace [regex]::Escape(</annotation></semantics></math>oldToken),
+$newToken Set-Content -Path $f.FullName -Value $newContent -Encoding
+UTF8 -NoNewline Write-Host “ЗАМЕНЕНО:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo stretchy="false" form="prefix">(</mo><annotation encoding="application/x-tex">(</annotation></semantics></math>f.Name)”
+-ForegroundColor Green $changed++ } else { Write-Host “пропущено:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo stretchy="false" form="prefix">(</mo><annotation encoding="application/x-tex">(</annotation></semantics></math>f.Name)”
+-ForegroundColor DarkGray } }</p>
+<p>Write-Host “” Write-Host “Готово. Заменено файлов: $changed”
+-ForegroundColor Cyan</p>
+<p>Проверка после замены (обязательно)</p>
+<p>powershell Select-String -Path “C:*.ps1” -Pattern ‘sk-’ |
+Select-Object Path, LineNumber, Line</p>
+<p>Должно остаться ровно две строки — обе с новым токеном, на строке 3 в
+каждом файле. Старого sk-tlyOvr7… быть не должно нигде.</p>
+<p>Если хотите проверить, что старый токен исчез полностью:</p>
+<p>powershell Select-String -Path “C:*.ps1” -Pattern ‘sk-tlyOvr7’</p>
+<p>Пустой вывод = старый токен нигде не остался. ✅</p>
+</body>
+</html>
